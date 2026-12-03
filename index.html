@@ -1,195 +1,1442 @@
-///nirvana
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Pericón de Santiago Yeche</title>
+<title>Xoconostle | Opuntia joconostle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+
 <style>
-body {
+@font-face {
+    font-family: "Peace Sans";
+    src: url("https://fonts.cdnfonts.com/s/15316/PeaceSans.woff") format("woff");
+}
+
+:root {
+    --oscuro: #193e2d;
+    --verde: #386a49;
+    --medio: #648d65;
+    --crema: #f5f3d9;
+    --rojo: #c94450;
+    --texto: #294432;
+}
+
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f7e9;
-    color: #354b32;
+    padding: 0;
+    box-sizing: border-box;
 }
-header {
-    background: #527b45;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
+
+html {
+    scroll-behavior: smooth;
 }
-header h1 {
-    font-size: 32px;
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--texto);
+    background: linear-gradient(135deg,#c2e3b9,#e5f1d8,#b5d7ad);
+    overflow-x: hidden;
 }
-.contenedor {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
-.tarjeta {
-    background: white;
-    padding: 23px;
-    margin: 20px 0;
-    border-radius: 18px;
-    box-shadow: 0 3px 12px #d5dfca;
-}
-h2 {
-    color: #668c42;
-    border-bottom: 2px solid #e5c75b;
-    padding-bottom: 9px;
-}
-img {
+
+/* MENÚ */
+
+nav {
     width: 100%;
-    max-width: 480px;
-    display: block;
-    margin: 20px auto;
-    border-radius: 15px;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7f9e4e8;
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 18px #315b3920;
 }
-li {
-    margin: 12px 0;
+
+.logo {
+    font-family: "Peace Sans", sans-serif;
+    font-size: 25px;
+    color: var(--oscuro);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--rojo);
+}
+
+/* PORTADA */
+
+.hero {
+    width: 94%;
+    max-width: 1450px;
+    min-height: 560px;
+    margin: 25px auto;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,#193e2df0 5%,#193e2dba 50%,#193e2d30),
+    url("https://www.jpacd.org/public/journals/1/submission_559_603_coverImage_en_US.png") center/cover;
+    box-shadow: 0 15px 35px #244b3435;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 65px;
+    color: var(--crema);
+    max-width: 800px;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid #ffffff70;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: "Peace Sans", sans-serif;
+    font-size: clamp(55px,9vw,105px);
+    line-height: 1.05;
+}
+
+.nombre {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: clamp(25px,4vw,40px);
+    margin: 15px 0 25px;
+    color: #e9e9c9;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--crema);
+    color: var(--oscuro);
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.boton:hover {
+    background: #e8a0a0;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* SECCIONES */
+
+main {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.seccion {
+    padding: 65px 0;
+    scroll-margin-top: 90px;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.encabezado span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--rojo);
+}
+
+.encabezado h2 {
+    font-family: "Peace Sans", sans-serif;
+    font-size: clamp(32px,5vw,49px);
+    color: var(--oscuro);
+    margin-top: 10px;
+}
+
+.encabezado p {
+    margin: 12px auto 0;
+    max-width: 650px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* TARJETAS */
+
+.tarjeta {
+    background: #fafce88c;
+    border: 1px solid #ffffffd9;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 8px 25px #315b3915;
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px #315b3925;
+}
+
+.tarjeta h3 {
+    color: var(--oscuro);
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.tarjeta p,
+.tarjeta li {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* IMÁGENES */
+
+.foto {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 10px 25px #315b3930;
+}
+
+.foto-grande {
+    height: 360px;
+}
+
+figcaption {
+    font-size: 11px;
+    text-align: center;
+    margin-top: 10px;
+    color: #426347;
     line-height: 1.5;
 }
-p {
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.dato {
+    margin-top: 20px;
+    padding: 15px;
+    border-left: 4px solid var(--rojo);
+    background: #ffffff65;
+    border-radius: 0 12px 12px 0;
+    font-size: 13px;
     line-height: 1.7;
 }
-.frase {
-    background: #fff4c7;
-    border-left: 6px solid #d7ad37;
-    padding: 20px;
-    border-radius: 12px;
-    font-style: italic;
-    text-align: center;
-    font-size: 19px;
+
+/* CARACTERÍSTICAS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
 }
-footer {
-    background: #527b45;
+
+.icono {
+    width: 52px;
+    height: 52px;
+    background: #7da77c;
     color: white;
-    text-align: center;
-    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 25px;
+    margin-bottom: 20px;
 }
+
+.caracteristicas .tarjeta {
+    min-height: 210px;
+}
+
+.imagen-franja {
+    margin-top: 30px;
+}
+
+/* USOS MEDICINALES */
+
+.usos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.usos .tarjeta {
+    border-top: 4px solid #779b6c;
+}
+
+.nota {
+    background: #f4e7d2bd;
+    border: 1px solid #e8c69a;
+    padding: 22px;
+    border-radius: 18px;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* PREPARACIÓN */
+
+.preparacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.metodos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.metodo {
+    background: #fafce88c;
+    border: 1px solid white;
+    border-radius: 22px;
+    padding: 25px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 25px #315b3915;
+}
+
+.metodo h3 {
+    color: var(--oscuro);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.metodo p,
+.metodo li {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.metodo ol {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.dosis {
+    margin-top: 17px;
+    background: #d7e8c8b8;
+    padding: 17px;
+    border-radius: 16px;
+    border: 1px solid white;
+}
+
+.dosis h4 {
+    color: var(--oscuro);
+    margin-bottom: 8px;
+}
+
+/* CUIDADOS */
+
+.advertencias {
+    background: #f3e7d9bb;
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 35px;
+}
+
+.advertencias h3 {
+    color: #8e493b;
+    margin-bottom: 15px;
+}
+
+.advertencias ul {
+    padding-left: 22px;
+}
+
+.advertencias li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CONCLUSIÓN */
+
+.conclusion {
+    background: linear-gradient(120deg,#315e3ee8,#193e2de8);
+    color: #f5f3d9;
+    border-radius: 25px;
+    padding: 45px;
+    box-shadow: 0 12px 30px #315b3930;
+    text-align: center;
+}
+
+.conclusion h2 {
+    font-family: "Peace Sans",sans-serif;
+    font-size: clamp(32px,5vw,45px);
+    margin-bottom: 22px;
+}
+
+.conclusion p {
+    font-size: 15px;
+    line-height: 2;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* GALERÍA */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px #315b3925;
+    transition: .3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.035);
+}
+
+/* PREGUNTA */
+
+.pregunta {
+    background:
+    linear-gradient(120deg,#183e2df0,#3e6f46e8),
+    url("https://inaturalist-open-data.s3.amazonaws.com/photos/28977414/large.jpeg") center/cover;
+    border-radius: 25px;
+    padding: 50px;
+    text-align: center;
+    color: var(--crema);
+}
+
+.pregunta h2 {
+    font-family: "Peace Sans",sans-serif;
+    font-size: clamp(30px,5vw,45px);
+    margin-bottom: 15px;
+}
+
+.pregunta p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid #ffffff80;
+    border-radius: 16px;
+    background: #ffffffdf;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border: 2px solid #c4e0a9;
+}
+
+.enviar {
+    border: none;
+    cursor: pointer;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: #d4e8b8;
+    color: var(--oscuro);
+    font-weight: 800;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.enviar:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+#respuesta {
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: var(--oscuro);
+    color: #e6efcf;
+    margin-top: 70px;
+    padding: 45px 8% 25px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: "Peace Sans",sans-serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #d1dfc7;
+}
+
+.footer-linea {
+    margin: 25px auto;
+    max-width: 800px;
+    border-top: 1px solid #ffffff35;
+}
+
+footer a {
+    color: #e4b5a5;
+    text-decoration: none;
+}
+
+.creditos {
+    font-size: 11px;
+    opacity: .8;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width:850px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        min-height: 470px;
+    }
+
+    .hero-content {
+        padding: 35px;
+    }
+
+    .introduccion,
+    .preparacion {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+
+    .grid,
+    .usos,
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 440px;
+    }
+
+    .hero-content {
+        padding: 25px;
+    }
+
+    .seccion {
+        padding: 45px 0;
+    }
+
+    .tarjeta {
+        padding: 23px;
+    }
+
+    .pregunta,
+    .conclusion {
+        padding: 30px 20px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+}
+
 </style>
 </head>
+
 <body>
-<header>
-<h1>EL PERICÓN</h1>
-<p>Planta medicinal tradicional de Santiago Yeche</p>
-<p>Jocotitlán, Estado de México</p>
+
+<!-- MENÚ DE NAVEGACIÓN -->
+
+<nav>
+
+    <div class="logo">XOCONOSTLE.</div>
+
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#introduccion">Conócenos</a></li>
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#usos">Usos medicinales</a></li>
+        <li><a href="#preparacion">Preparación</a></li>
+        <li><a href="#cuidados">Cuidados</a></li>
+        <li><a href="#conclusion">Conclusión</a></li>
+    </ul>
+
+</nav>
+
+<!-- PORTADA -->
+
+<header class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <span class="etiqueta">
+            RIQUEZA NATURAL DE MÉXICO
+        </span>
+
+        <h1>XOCONOSTLE</h1>
+
+        <div class="nombre">
+            Opuntia joconostle
+        </div>
+
+        <p>
+            Una planta mexicana que destaca por su fruto
+            de sabor ácido, sus propiedades nutricionales
+            y su importancia en la cultura y medicina
+            tradicional.
+        </p>
+
+        <a href="#introduccion" class="boton">
+            DESCUBRE ESTA PLANTA →
+        </a>
+
+    </div>
+
 </header>
-<div class="contenedor">
-<div class="tarjeta">
-<h2>Nombre científico</h2>
-<p>
-El nombre científico del pericón es
-<strong><i>Tagetes lucida</i></strong>.
-Pertenece a la familia Asteraceae.
-También recibe nombres como hierba anís,
-yerbanís y yauhtli.
-</p>
-<h2>Imagen del pericón</h2>
-<img
-src="https://commons.wikimedia.org/wiki/Special:FilePath/Peric%C3%B3n_%28Tagetes_lucida%29_83730.jpg"
-alt="Planta de pericón con flores amarillas">
-<p>
-Se distingue por sus pequeñas flores amarillas
-y su agradable aroma parecido al anís.
-</p>
-</div>
-<div class="tarjeta">
-<h2>El pericón en Santiago Yeche</h2>
-<p>
-Santiago Yeche es una comunidad perteneciente
-al municipio de Jocotitlán, en el Estado de México.
-El pericón es una planta nativa de México que
-forma parte de los conocimientos tradicionales
-sobre las plantas medicinales de distintas
-comunidades mexicanas.
-</p>
-<p>
-En nuestra región es importante conocer y valorar
-las plantas que forman parte de la naturaleza y
-de las prácticas de herbolaria transmitidas entre
-generaciones.
-</p>
-<p>
-El pericón puede reconocerse por sus flores
-amarillas, sus hojas alargadas y su aroma.
-Es una planta que merece conservarse y cuidarse por su importancia cultural y natural.
-</p>
-<p>
-Su presencia y uso específico en Santiago Yeche
-pueden documentarse mediante los conocimientos
-de las familias y personas de la comunidad.
-</p>
-</div>
-<div class="tarjeta">
-<h2>Características</h2>
-<ul>
-<li>Es una planta herbácea y aromática.</li>
-<li>Puede alcanzar entre 40 y 80 centímetros de altura.</li>
-<li>Tiene tallos rectos y verdes.</li>
-<li>Sus hojas son alargadas y estrechas.</li>
-<li>Sus flores son pequeñas y de color amarillo intenso.</li>
-<li>Desprende un aroma parecido al anís.</li>
-<li>Crece en regiones de clima templado y semicálido.</li>
-<li>Su floración ocurre principalmente entre verano y otoño.</li>
-</ul>
-</div>
-<div class="tarjeta">
-<h2>Un uso medicinal tradicional</h2>
-<p>
-En la medicina tradicional mexicana, el pericón
-se utiliza para aliviar el malestar estomacal.
-Este uso forma parte de los conocimientos
-herbolarios de diferentes comunidades del país.
-</p>
-<p>
-Este uso tradicional no significa que su eficacia
-esté comprobada ni que sustituya la atención médica.
-</p>
-</div>
-<div class="tarjeta">
-<h2>Forma tradicional de preparación</h2>
-<p>
-Una de las formas tradicionales de utilizar el
-pericón es mediante una infusión de sus hojas.
-Se conoce popularmente como té de pericón.
-</p>
-<p>
-Para fines escolares, se describe como una
-preparación tradicional en la que se colocan
-hojas de la planta en agua caliente y se deja
-reposar para obtener una infusión.
-</p>
-<p>
-<strong>Precaución:</strong> esta descripción es
-informativa, no una recomendación de consumo.
-No prepares ni ingieras remedios medicinales
-sin orientación de un profesional de salud.
-</p>
-</div>
-<div class="tarjeta">
-<h2>Importancia para nuestra comunidad</h2>
-<p>
-Conocer el pericón nos permite valorar la riqueza
-natural de nuestra región, conservar las plantas
-y reconocer los conocimientos tradicionales
-de nuestros familiares y antepasados.
-También nos recuerda la importancia de cuidar
-el medio ambiente y respetar la biodiversidad.
-</p>
-</div>
-<div class="tarjeta">
-<h2>Frase motivadora</h2>
-<div class="frase">
-"Las plantas nos conectan con la naturaleza
-y con los conocimientos de nuestros antepasados;
-cuidarlas es valorar nuestra historia y nuestra vida."
-</div>
-</div>
-</div>
+
+<main>
+
+<!-- INTRODUCCIÓN -->
+
+<section class="seccion" id="introduccion">
+
+    <div class="encabezado">
+
+        <span>CONOCE SU ORIGEN</span>
+
+        <h2>Una joya de la naturaleza</h2>
+
+        <p>
+            El xoconostle forma parte de la biodiversidad
+            mexicana y representa un recurso alimenticio
+            de gran importancia.
+        </p>
+
+    </div>
+
+    <div class="introduccion">
+
+        <div class="tarjeta">
+
+            <h3>¿Qué es el xoconostle?</h3>
+
+            <p>
+                El xoconostle (<i>Opuntia joconostle</i>)
+                es una especie de cactus perteneciente
+                a la familia Cactaceae. Es originario
+                de México y se encuentra principalmente
+                en regiones áridas y semiáridas.
+            </p>
+
+            <br>
+
+            <p>
+                Su nombre proviene del náhuatl y se
+                relaciona con el significado de tuna agria.
+                A diferencia de la tuna dulce, su fruto
+                tiene un sabor ácido y una parte central
+                donde se concentran sus semillas.
+            </p>
+
+            <div class="dato">
+                <b>Dato interesante:</b> El xoconostle
+                se utiliza tradicionalmente en diferentes
+                preparaciones de la gastronomía mexicana,
+                como salsas, guisos y bebidas.
+            </div>
+
+        </div>
+
+        <figure>
+
+            <img class="foto foto-grande"
+            src="https://inaturalist-open-data.s3.amazonaws.com/photos/28977414/large.jpeg"
+            alt="Xoconostle y sus características">
+
+            <figcaption>
+                Fruto de xoconostle sobre una penca de nopal.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- CARACTERÍSTICAS -->
+
+<section class="seccion caracteristicas" id="caracteristicas">
+
+    <div class="encabezado">
+
+        <span>IDENTIDAD BOTÁNICA</span>
+
+        <h2>Sus características</h2>
+
+        <p>
+            Conoce los principales rasgos que distinguen
+            a esta especie de cactus.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="tarjeta">
+            <div class="icono">🌵</div>
+            <h3>Tipo de planta</h3>
+            <p>
+                Es una planta arbustiva de la familia
+                Cactaceae, con ramas abundantes y
+                estructura resistente.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌿</div>
+            <h3>Tallos o pencas</h3>
+            <p>
+                Presenta tallos aplanados llamados
+                cladodios, de color verde, que almacenan agua.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌺</div>
+            <h3>Flores</h3>
+            <p>
+                Sus flores son generalmente amarillas
+                y aparecen durante su temporada
+                de floración.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🍈</div>
+            <h3>Fruto</h3>
+            <p>
+                Es redondeado u ovalado. Puede presentar
+                tonalidades verdes, rosadas o rojizas,
+                dependiendo de su maduración.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">☀️</div>
+            <h3>Hábitat</h3>
+            <p>
+                Crece en zonas áridas y semiáridas,
+                con buena exposición solar y suelos
+                de buen drenaje.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">💧</div>
+            <h3>Adaptación</h3>
+            <p>
+                Tiene capacidad para soportar periodos
+                de sequía y adaptarse a condiciones
+                ambientales difíciles.
+            </p>
+        </div>
+
+    </div>
+
+    <figure class="imagen-franja">
+
+        <img class="foto foto-grande"
+        src="https://www.jpacd.org/public/journals/1/submission_559_603_coverImage_en_US.png"
+        alt="Ejemplar de Opuntia joconostle">
+
+        <figcaption>
+            Ejemplar de Opuntia joconostle con frutos.
+        </figcaption>
+
+    </figure>
+
+</section>
+
+<!-- USOS MEDICINALES -->
+
+<section class="seccion" id="usos">
+
+    <div class="encabezado">
+
+        <span>TRADICIÓN Y CIENCIA</span>
+
+        <h2>Usos medicinales</h2>
+
+        <p>
+            El xoconostle ha sido utilizado tradicionalmente
+            y actualmente es objeto de investigaciones
+            por sus componentes naturales.
+        </p>
+
+    </div>
+
+    <div class="usos">
+
+        <div class="tarjeta">
+
+            <h3>🍃 Control de glucosa</h3>
+
+            <p>
+                Tradicionalmente se consume como complemento
+                alimenticio para personas con diabetes.
+                Algunas investigaciones sobre Opuntia joconostle
+                han observado cambios en los niveles de glucosa
+                e insulina, aunque se necesitan más estudios
+                para establecer su utilidad clínica.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>❤️ Salud cardiovascular</h3>
+
+            <p>
+                Algunas investigaciones han observado
+                cambios en los niveles de colesterol
+                y triglicéridos después del consumo
+                de determinadas partes del fruto.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>🛡️ Actividad antioxidante</h3>
+
+            <p>
+                Contiene compuestos fenólicos, flavonoides
+                y betalaínas, sustancias relacionadas
+                con la actividad antioxidante que ayuda
+                a proteger las células frente al daño oxidativo.
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>🌱 Aporte de fibra</h3>
+
+            <p>
+                Su contenido de fibra contribuye al
+                funcionamiento digestivo y favorece
+                el tránsito intestinal cuando se integra
+                a una alimentación equilibrada.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="nota">
+
+        <b>Importante:</b> Estos usos no significan que
+        el xoconostle cure la diabetes, la hipertensión
+        ni otras enfermedades. Su consumo no sustituye
+        medicamentos, consultas ni tratamientos indicados
+        por profesionales de la salud.
+
+    </div>
+
+</section>
+
+<!-- PREPARACIÓN -->
+
+<section class="seccion" id="preparacion">
+
+    <div class="encabezado">
+
+        <span>APROVECHAMIENTO NATURAL</span>
+
+        <h2>¿Cómo se prepara?</h2>
+
+        <p>
+            El xoconostle puede aprovecharse de distintas
+            maneras, tanto en bebidas como en preparaciones
+            alimenticias tradicionales.
+        </p>
+
+    </div>
+
+    <div class="preparacion">
+
+        <figure>
+
+            <img class="foto foto-grande"
+            src="https://media.gourmetdemexico.com.mx/2020/06/caracteristicas-del-xoconostle-1.jpg"
+            alt="Frutos de xoconostle en el nopal">
+
+            <figcaption>
+                Frutos de xoconostle en diferentes etapas
+                de desarrollo.
+            </figcaption>
+
+        </figure>
+
+        <div class="metodos">
+
+            <!-- INFUSIÓN -->
+
+            <div class="metodo">
+
+                <h3>🍵 1. Infusión de xoconostle</h3>
+
+                <p>
+                    Es una preparación que permite aprovechar
+                    el sabor ácido del fruto mediante agua
+                    caliente.
+                </p>
+
+                <p><b>Ingredientes:</b></p>
+
+                <ul>
+                    <li>1 xoconostle mediano.</li>
+                    <li>1 taza de agua potable (250 ml).</li>
+                    <li>Canela opcional.</li>
+                </ul>
+
+                <br>
+
+                <p><b>Preparación:</b></p>
+
+                <ol>
+                    <li>
+                        Lavar cuidadosamente el xoconostle,
+                        retirar las espinas y pelarlo.
+                    </li>
+                    <li>
+                        Cortar la pulpa en pequeños trozos.
+                    </li>
+                    <li>
+                        Calentar una taza de agua hasta
+                        que comience a hervir.
+                    </li>
+                    <li>
+                        Agregar los trozos de xoconostle
+                        y dejar reposar de 5 a 10 minutos.
+                    </li>
+                    <li>
+                        Retirar del fuego, colar si se desea
+                        y dejar enfriar a una temperatura
+                        adecuada para beber.
+                    </li>
+                </ol>
+
+                <div class="dosis">
+
+                    <h4>☕ Cantidad orientativa</h4>
+
+                    <p>
+                        Una taza de aproximadamente 200 a
+                        250 ml como preparación alimenticia
+                        ocasional.
+                    </p>
+
+                    <p>
+                        No existe una dosis medicinal
+                        establecida para esta infusión.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- BEBIDA -->
+
+            <div class="metodo">
+
+                <h3>🥤 2. Bebida natural de xoconostle</h3>
+
+                <p>
+                    Es una alternativa refrescante que
+                    permite incorporar el fruto a la
+                    alimentación cotidiana.
+                </p>
+
+                <p><b>Ingredientes:</b></p>
+
+                <ul>
+                    <li>1 xoconostle mediano.</li>
+                    <li>1 litro de agua potable.</li>
+                    <li>Un poco de limón opcional.</li>
+                    <li>Endulzante opcional, preferentemente moderado.</li>
+                </ul>
+
+                <br>
+
+                <p><b>Preparación:</b></p>
+
+                <ol>
+                    <li>
+                        Lavar y retirar las espinas
+                        y la cáscara del fruto.
+                    </li>
+                    <li>
+                        Cortar la pulpa en trozos
+                        y retirar las semillas si se desea.
+                    </li>
+                    <li>
+                        Colocar la pulpa en la licuadora
+                        junto con el agua.
+                    </li>
+                    <li>
+                        Licuar hasta obtener una mezcla
+                        homogénea.
+                    </li>
+                    <li>
+                        Colar si se prefiere, refrigerar
+                        y servir.
+                    </li>
+                </ol>
+
+                <div class="dosis">
+
+                    <h4>🥤 Cantidad orientativa</h4>
+
+                    <p>
+                        Un vaso de aproximadamente 200 a
+                        250 ml como porción alimenticia.
+                    </p>
+
+                    <p>
+                        Se recomienda evitar agregar
+                        grandes cantidades de azúcar.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CONSUMO ALIMENTICIO -->
+
+            <div class="metodo">
+
+                <h3>🍲 3. Consumo alimenticio</h3>
+
+                <p>
+                    El xoconostle también se puede consumir
+                    como parte de diferentes platillos.
+                    Su sabor ácido permite combinarlo
+                    con diversos ingredientes.
+                </p>
+
+                <p><b>Algunas formas de preparación:</b></p>
+
+                <ul>
+
+                    <li>
+                        <b>Salsas:</b> Se puede cocer y
+                        combinar con chile, jitomate,
+                        cebolla y otros ingredientes.
+                    </li>
+
+                    <li>
+                        <b>Guisados:</b> Se incorpora en
+                        trozos a preparaciones con verduras,
+                        carnes o legumbres.
+                    </li>
+
+                    <li>
+                        <b>Sopas:</b> Puede agregarse a
+                        caldos para aportar un sabor ácido.
+                    </li>
+
+                    <li>
+                        <b>Mermeladas:</b> Su pulpa puede
+                        utilizarse para elaborar conservas
+                        y preparaciones dulces.
+                    </li>
+
+                    <li>
+                        <b>Ensaladas:</b> Puede incorporarse
+                        en pequeñas cantidades después
+                        de limpiarlo y prepararlo.
+                    </li>
+
+                </ul>
+
+                <div class="dosis">
+
+                    <h4>🍽️ Cantidad de consumo</h4>
+
+                    <p>
+                        Se puede incorporar en porciones
+                        moderadas de acuerdo con la receta
+                        y la tolerancia de cada persona.
+                    </p>
+
+                    <p>
+                        No hay una cantidad diaria
+                        medicinal recomendada científicamente.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="nota">
+
+        <b>Precaución sobre las preparaciones:</b>
+        Las cantidades anteriores son orientativas
+        para elaborar alimentos y bebidas, no constituyen
+        dosis terapéuticas. El consumo del xoconostle
+        no sustituye ningún tratamiento médico.
+
+    </div>
+
+</section>
+
+<!-- CUIDADOS Y ADVERTENCIAS -->
+
+<section class="seccion" id="cuidados">
+
+    <div class="encabezado">
+
+        <span>CONSUMO RESPONSABLE</span>
+
+        <h2>Cuidados y advertencias</h2>
+
+        <p>
+            Para aprovechar sus propiedades es importante
+            conocer las medidas de seguridad.
+        </p>
+
+    </div>
+
+    <div class="advertencias">
+
+        <h3>⚠️ Recomendaciones importantes</h3>
+
+        <ul>
+
+            <li>
+                Lavar correctamente el fruto antes de
+                consumirlo y retirar cuidadosamente las
+                espinas o gloquidios (pequeñas espinas
+                que pueden clavarse en la piel).
+            </li>
+
+            <li>
+                No consumir frutos en mal estado,
+                con moho o signos de descomposición.
+            </li>
+
+            <li>
+                Evitar consumir cantidades excesivas,
+                ya que su contenido de fibra y su acidez
+                pueden ocasionar molestias digestivas
+                en algunas personas.
+            </li>
+
+            <li>
+                Las personas con diabetes que utilizan
+                medicamentos para disminuir la glucosa
+                deben consultar con su profesional de salud
+                antes de aumentar considerablemente
+                su consumo.
+            </li>
+
+            <li>
+                Si se presenta alguna reacción alérgica,
+                malestar intenso o irritación, suspender
+                su consumo y buscar atención médica.
+            </li>
+
+            <li>
+                Durante el embarazo, la lactancia o si
+                se tienen enfermedades crónicas, consultar
+                con un profesional antes de utilizarlo
+                con fines medicinales.
+            </li>
+
+            <li>
+                No utilizar el xoconostle para reemplazar
+                tratamientos médicos ni modificar dosis
+                de medicamentos por cuenta propia.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- CONCLUSIÓN -->
+
+<section class="seccion" id="conclusion">
+
+    <div class="conclusion">
+
+        <h2>Conclusión</h2>
+
+        <p>
+            El xoconostle (<i>Opuntia joconostle</i>) es una
+            planta de gran importancia para México, tanto
+            por su valor alimenticio como por sus usos
+            tradicionales y su contribución a la
+            biodiversidad. A través de sus características
+            y componentes nutricionales, podemos reconocer
+            que representa un recurso natural que merece
+            ser conocido, aprovechado y conservado.
+            Además, las investigaciones sobre sus
+            propiedades antioxidantes y posibles beneficios
+            para la salud muestran la importancia de
+            continuar estudiándolo. Sin embargo, es
+            fundamental recordar que sus usos medicinales
+            todavía requieren mayor evidencia científica
+            y que su consumo no sustituye los tratamientos
+            médicos. Conocer esta planta nos permite
+            valorar los recursos naturales de nuestro país
+            y promover su aprovechamiento responsable.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- GALERÍA -->
+
+<section class="seccion">
+
+    <div class="encabezado">
+
+        <span>RIQUEZA NATURAL</span>
+
+        <h2>Conoce el xoconostle</h2>
+
+        <p>
+            Observa sus frutos, sus pencas y las
+            características que lo hacen especial.
+        </p>
+
+    </div>
+
+    <div class="galeria">
+
+        <figure>
+
+            <img
+            src="https://inaturalist-open-data.s3.amazonaws.com/photos/28977414/large.jpeg"
+            alt="Fruto de xoconostle">
+
+            <figcaption>
+                Fruto de xoconostle.
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <img
+            src="https://media.gourmetdemexico.com.mx/2020/06/caracteristicas-del-xoconostle-1.jpg"
+            alt="Xoconostles en el nopal">
+
+            <figcaption>
+                Xoconostles sobre las pencas.
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <img
+            src="https://www.jpacd.org/public/journals/1/submission_559_603_coverImage_en_US.png"
+            alt="Planta de Opuntia">
+
+            <figcaption>
+                Planta y frutos de Opuntia.
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- PREGUNTA FINAL -->
+
+<section class="seccion" id="participa">
+
+    <div class="pregunta">
+
+        <h2>¡Comparte tus conocimientos!</h2>
+
+        <p>
+            Cada persona puede conocer algo diferente
+            sobre las plantas medicinales. Nos gustaría
+            conocer tu experiencia.
+        </p>
+
+        <br>
+
+        <h3>
+            ¿Conoces algún tipo de dato sobre esta planta?
+        </h3>
+
+        <form id="formulario">
+
+            <textarea
+                id="comentario"
+                placeholder="Escribe aquí tu respuesta, experiencia o algún dato interesante sobre el xoconostle..."
+                required>
+            </textarea>
+
+            <button class="enviar" type="submit">
+                ENVIAR RESPUESTA →
+            </button>
+
+            <p id="respuesta"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
 <footer>
-<h3>Santiago Yeche, tierra de naturaleza y tradición</h3>
-<p>Proyecto escolar de plantas medicinales</p>
+
+    <h2>XOCONOSTLE</h2>
+
+    <p>
+        <i>Opuntia joconostle</i><br>
+        Una riqueza natural, alimenticia y cultural de México.
+    </p>
+
+    <div class="footer-linea"></div>
+
+    <p>
+        Conocer nuestras plantas es valorar
+        la biodiversidad y las tradiciones de nuestro país.
+    </p>
+
+    <br>
+
+    <p class="creditos">
+        Página educativa sobre la planta Xoconostle.
+        <br>
+        La información presentada tiene fines educativos
+        y no sustituye la orientación médica.
+        <br><br>
+        © 2026 | Todos los derechos reservados.
+    </p>
+
+    <br>
+
+    <a href="#inicio">↑ VOLVER AL INICIO</a>
+
 </footer>
+
+<!-- FUNCIONAMIENTO DE LA PREGUNTA -->
+
+<script>
+
+document.getElementById("formulario").addEventListener(
+    "submit", function(event) {
+
+        event.preventDefault();
+
+        const comentario =
+            document.getElementById("comentario").value.trim();
+
+        const respuesta =
+            document.getElementById("respuesta");
+
+        if (comentario.length === 0) {
+
+            respuesta.textContent =
+                "Por favor, escribe tu respuesta.";
+
+            return;
+        }
+
+        respuesta.textContent =
+            "¡Muchas gracias por compartir tus conocimientos! 🌿";
+
+        document.getElementById("comentario").value = "";
+
+    }
+);
+
+</script>
+
 </body>
 </html>
